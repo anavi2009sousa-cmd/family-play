@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Family Play</title>
+<style>
+:root{--bg:#09070f;--panel:#17121f;--panel2:#21142f;--purple:#9b4dff;--text:#fff;--muted:#b8aabd}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,5vw,70px);border-bottom:1px solid #241b2d;background:#0d0914;position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:12px;font-weight:850;letter-spacing:.5px;font-size:20px}
+.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#b65cff,#5a18ad);display:grid;place-items:center;font-size:23px;box-shadow:0 0 24px #8b39e755}
+.brand span{color:#b56aff}
+.header-right{color:#c7b5d8;font-size:13px}
+main{max-width:1200px;margin:auto;padding:30px clamp(18px,5vw,70px) 70px}
+.hero{min-height:320px;border-radius:24px;padding:clamp(24px,5vw,55px);display:flex;align-items:center;overflow:hidden;position:relative;background:radial-gradient(circle at 78% 35%,#6b2ca5 0,#35144f 25%,#1a1027 58%,#120d1a 100%);border:1px solid #45235e}
+.hero:after{content:"▶";position:absolute;right:8%;top:50%;transform:translateY(-50%);font-size:clamp(100px,20vw,220px);color:#ffffff12;text-shadow:0 0 45px #b66aff55}
+.hero-content{position:relative;z-index:1;max-width:600px}
+.eyebrow{color:#d6aaff;font-size:11px;font-weight:800;letter-spacing:2px}
+h1{font-size:clamp(32px,5vw,54px);line-height:1.05;margin:15px 0}
+.hero p{color:#d3c4df;line-height:1.6;max-width:490px}
+button{border:0;cursor:pointer;font:inherit}
+.primary{background:linear-gradient(135deg,#a84cff,#7024c5);color:white;padding:13px 20px;border-radius:12px;font-weight:750;margin-top:10px;box-shadow:0 8px 24px #7d2bc944}
+.toolbar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:30px 0 20px}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+.navbtn{background:#17121f;border:1px solid #30243b;color:#cbbbd8;border-radius:999px;padding:10px 15px}
+.navbtn.active{background:#6e2ca8;border-color:#a45ae0;color:#fff}
+.search{background:#17121f;border:1px solid #33263e;border-radius:12px;color:white;padding:12px 15px;min-width:min(100%,260px);outline:none}
+.search:focus{border-color:#a45ae0}
+.section-title{font-size:22px;margin:22px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
+.card{background:linear-gradient(145deg,#21172b,#15111c);border:1px solid #30223c;border-radius:17px;padding:18px;min-height:175px;display:flex;flex-direction:column;justify-content:space-between;transition:.2s}
+.card:hover{transform:translateY(-3px);border-color:#7842a2}
+.card-icon{width:54px;height:54px;border-radius:15px;background:#38204d;display:grid;place-items:center;font-size:27px}
+.card small{color:#bd83f3;font-weight:800;letter-spacing:1px}
+.card h3{margin:8px 0 5px;font-size:17px}
+.card p{margin:0;color:var(--muted);font-size:13px;line-height:1.45}
+.card-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
+.save{background:#30203e;color:#d8b5ff;border-radius:9px;padding:8px 10px}
+.empty{color:var(--muted);padding:25px;background:var(--panel);border-radius:14px}
+.tv-tools{background:linear-gradient(145deg,#21172b,#15111c);border:1px solid #3b2850;border-radius:17px;padding:18px;margin-bottom:18px}
+.tv-tools p{color:var(--muted);font-size:13px;line-height:1.5;margin:7px 0 14px}
+.tv-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.tv-actions input[type=url]{flex:1;min-width:220px;background:#0e0a14;border:1px solid #49345d;border-radius:10px;padding:12px;color:white}
+.tv-actions input[type=file]{max-width:100%;color:#cbbbd8;font-size:12px}
+.tv-action{background:#6e2ca8;color:#fff;border-radius:10px;padding:11px 14px;font-weight:700}
+.tv-status{font-size:12px;color:#c9a6e8;margin-top:12px;min-height:18px}
+.channel-card{cursor:pointer}
+.channel-card.selected{border-color:#b56aff;box-shadow:0 0 0 1px #b56aff55}
+.player-wrap{background:#050408;border:1px solid #3b2850;border-radius:17px;padding:12px;margin:0 0 18px}
+.player-wrap video{width:100%;max-height:430px;background:#000;border-radius:10px}
+.player-title{font-weight:750;margin:4px 0 10px}
+@media(max-width:520px){.tv-actions input[type=url]{min-width:100%}}
+footer{margin-top:42px;border-top:1px solid #281e31;padding-top:18px;color:#81748c;font-size:12px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){header{height:66px}.header-right{display:none}.grid{grid-template-columns:1fr 1fr;gap:10px}.card{padding:13px;min-height:165px}.hero{min-height:290px}.search{width:100%}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><div class="logo">⌂▶</div><div>FAMILY <span>PLAY</span></div></div>
+  <div class="header-right">SEU ENTRETENIMENTO. SUA FAMÍLIA.</div>
+</header>
+<main>
+  <section class="hero">
+    <div class="hero-content">
+      <div class="eyebrow">BEM-VINDO À FAMILY PLAY</div>
+      <h1>Tudo para assistir.<br><span style="color:#c58aff">Em um só lugar.</span></h1>
+      <p>Uma experiência de entretenimento feita para sua casa. Organize sua biblioteca e encontre conteúdos de fontes autorizadas.</p>
+      <button class="primary" onclick="setCategory('Filmes')">▶ &nbsp; Explorar conteúdos</button>
+    </div>
+  </section>
+  <div class="toolbar">
+    <nav id="nav">
+      <button class="navbtn active" data-cat="Início">Início</button>
+      <button class="navbtn" data-cat="TV ao vivo">TV ao vivo</button>
+      <button class="navbtn" data-cat="Filmes">Filmes</button>
+      <button class="navbtn" data-cat="Séries">Séries</button>
+      <button class="navbtn" data-cat="Minha lista">Minha lista</button>
+    </nav>
+    <input id="search" class="search" placeholder="Buscar na Family Play…" aria-label="Buscar conteúdo">
+  </div>
+  <div id="tvPanel" hidden>
+    <section class="tv-tools">
+      <strong>📡 Adicionar canais à Family Play</strong>
+      <p>Use uma lista M3U de canais que você tenha autorização para assistir e distribuir. Você pode selecionar um arquivo .m3u/.m3u8 do Mac ou informar o endereço de uma lista.</p>
+      <div class="tv-actions">
+        <input id="playlistUrl" type="url" placeholder="Cole aqui o endereço da lista M3U" aria-label="Endereço da lista M3U">
+        <button class="tv-action" id="loadUrl">Carregar endereço</button>
+        <input id="playlistFile" type="file" accept=".m3u,.m3u8,audio/x-mpegurl,application/vnd.apple.mpegurl" aria-label="Selecionar arquivo M3U">
+      </div>
+      <div class="tv-status" id="tvStatus" role="status">Nenhuma lista carregada ainda.</div>
+    </section>
+    <section class="player-wrap" id="playerWrap" hidden>
+      <div class="player-title" id="playerTitle">Escolha um canal</div>
+      <video id="tvPlayer" controls playsinline></video>
+      <div class="tv-status">Se o vídeo não iniciar, o formato pode não ser compatível com o navegador ou a transmissão pode estar indisponível.</div>
+    </section>
+  </div>
+  <h2 class="section-title" id="heading">Explore a Family Play</h2>
+  <section class="grid" id="grid"></section>
+  <footer><span>FAMILY PLAY · PROTÓTIPO 0.5</span><span>Feito para a sua casa 💜</span></footer>
+</main>
+<script>
+const entries=[
+ {name:"Biblioteca da família",kind:"Filmes",tag:"FILMES",icon:"🎬",desc:"Organize e acesse seus filmes pessoais."},
+ {name:"Coleção de séries",kind:"Séries",tag:"SÉRIES",icon:"📺",desc:"Deixe suas séries e episódios organizados."},
+ {name:"Canais autorizados",kind:"TV ao vivo",tag:"AO VIVO",icon:"📡",desc:"Importe uma lista M3U autorizada para ver os canais."},
+ {name:"Documentários",kind:"Filmes",tag:"DESCOBERTAS",icon:"🌎",desc:"Uma coleção para aprender e explorar."}
+];
+let category="Início", saved=[], channels=[];
+const grid=document.getElementById("grid"), search=document.getElementById("search");
+const tvPanel=document.getElementById("tvPanel"), tvStatus=document.getElementById("tvStatus");
+function setCategory(c){category=c;document.querySelectorAll(".navbtn").forEach(b=>b.classList.toggle("active",b.dataset.cat===c));render()}
+function parseM3U(text){
+ const lines=text.replace(/^\uFEFF/,'').split(/\r?\n/); const found=[]; let pending=null;
+ for(const raw of lines){const line=raw.trim(); if(!line) continue;
+  if(line.startsWith('#EXTINF:')){const comma=line.lastIndexOf(','); const name=comma>=0?line.slice(comma+1).trim():"Canal sem nome";
+   const tvg=line.match(/tvg-name="([^"]+)"/i); const logo=line.match(/tvg-logo="([^"]+)"/i); const group=line.match(/group-title="([^"]+)"/i);
+   pending={name:tvg?.[1]||name,logo:logo?.[1]||"",group:group?.[1]||"TV ao vivo"};
+  } else if(!line.startsWith('#') && pending){if(/^https?:\/\//i.test(line)){found.push({...pending,url:line});} pending=null;}
+ }
+ return found;
+}
+function showChannels(text){
+ const parsed=parseM3U(text); channels=parsed; document.getElementById('playerWrap').hidden=true; document.getElementById('tvPlayer').pause(); document.getElementById('tvPlayer').removeAttribute('src');
+ if(!parsed.length){tvStatus.textContent='Não encontrei canais válidos nessa lista. Confira se é um arquivo M3U e se contém endereços de transmissão.';render();return;}
+ tvStatus.textContent=`${parsed.length} canal(is) encontrado(s). Toque em um cartão para tentar assistir.`;render();
+}
+function playChannel(ch,card){
+ document.querySelectorAll('.channel-card').forEach(el=>el.classList.remove('selected'));card.classList.add('selected');
+ const wrap=document.getElementById('playerWrap'), player=document.getElementById('tvPlayer');
+ document.getElementById('playerTitle').textContent=ch.name;wrap.hidden=false;player.pause();player.src=ch.url;player.load();
+ player.play().catch(()=>{tvStatus.textContent='O canal foi selecionado, mas o navegador não conseguiu iniciar a transmissão. Verifique o link e a compatibilidade do formato.';});
+ wrap.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function render(){
+ const q=search.value.trim().toLowerCase();
+ const list=entries.filter(e=>(category==="Início"||(category==="Minha lista"?saved.includes(e.name):e.kind===category))&&(!q||(e.name+" "+e.desc+" "+e.tag).toLowerCase().includes(q)));
+ document.getElementById("heading").textContent=category==="Início"?"Explore a Family Play":category;
+ tvPanel.hidden=category!=="TV ao vivo";
+ grid.innerHTML="";
+ if(category==="TV ao vivo" && channels.length){
+  const filtered=channels.filter(ch=>(ch.name+' '+ch.group).toLowerCase().includes(q));
+  if(!filtered.length){grid.innerHTML='<div class="empty">Nenhum canal corresponde à busca.</div>';return;}
+  filtered.forEach(ch=>{const card=document.createElement('article');card.className='card channel-card';card.innerHTML=`<div><div class="card-icon">📺</div><small>${escapeHTML(ch.group)}</small><h3>${escapeHTML(ch.name)}</h3><p>Transmissão da lista importada</p></div><div class="card-bottom"><span style="font-size:11px;color:#8f819b">TV AO VIVO</span><span style="color:#c58aff">▶ Assistir</span></div>`;card.addEventListener('click',()=>playChannel(ch,card));grid.appendChild(card);});return;
+ }
+ if(!list.length){grid.innerHTML='<div class="empty">Ainda não há itens nesta seção. Você poderá adicionar conteúdos autorizados depois.</div>';return;}
+ list.forEach(e=>{
+  const card=document.createElement("article");card.className="card";
+  card.innerHTML=`<div><div class="card-icon">${e.icon}</div><small>${e.tag}</small><h3>${e.name}</h3><p>${e.desc}</p></div><div class="card-bottom"><span style="font-size:11px;color:#8f819b">FAMILY PLAY</span><button class="save">${saved.includes(e.name)?"♥ Salvo":"♡ Guardar"}</button></div>`;
+  card.querySelector("button").addEventListener("click",()=>{saved=saved.includes(e.name)?saved.filter(x=>x!==e.name):[...saved,e.name];render()});grid.appendChild(card);
+ });
+}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+document.querySelectorAll(".navbtn").forEach(b=>b.addEventListener("click",()=>setCategory(b.dataset.cat)));
+search.addEventListener("input",render);
+document.getElementById('playlistFile').addEventListener('change',async e=>{const file=e.target.files?.[0];if(!file)return;try{showChannels(await file.text());}catch(err){tvStatus.textContent='Não consegui ler esse arquivo.';}});
+document.getElementById('loadUrl').addEventListener('click',async()=>{const url=document.getElementById('playlistUrl').value.trim();if(!url){tvStatus.textContent='Cole o endereço da lista primeiro.';return;}try{tvStatus.textContent='Carregando lista…';const response=await fetch(url);if(!response.ok)throw new Error('HTTP '+response.status);showChannels(await response.text());}catch(err){tvStatus.textContent='Não foi possível carregar o endereço. O servidor pode bloquear o acesso pelo navegador (CORS). Nesse caso, baixe o arquivo M3U e selecione-o pelo botão de arquivo.';}});
+render();
+</script>
+</body>
+</html>
